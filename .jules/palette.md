@@ -1,0 +1,3 @@
+## 2024-06-05 - Keyboard Accessibility for Hover-Hidden UI
+**Learning:** Interactive elements hidden behind `opacity-0 group-hover:opacity-100` classes completely break keyboard navigation unless paired with explicit focus styles, because they remain visually hidden when focused via the 'Tab' key, leading to invisible tab stops and user confusion.
+**Action:** Always pair hover-hidden states (`opacity-0 group-hover:opacity-100`) with `focus-within:opacity-100` on the parent container, and add `focus-visible:opacity-100`, clear focus rings (e.g., `focus-visible:ring-2`), and `aria-label`s to the interactive elements themselves to ensure keyboard and screen reader accessibility.
