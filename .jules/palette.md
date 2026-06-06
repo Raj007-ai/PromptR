@@ -1,0 +1,3 @@
+## 2024-05-24 - Interactive Hover Elements Keyboard Accessibility
+**Learning:** Hiding interactive elements (like copy or delete buttons) behind `opacity-0 group-hover:opacity-100` classes completely breaks keyboard accessibility, as the elements remain invisible when focused via the `Tab` key.
+**Action:** Always pair `group-hover:opacity-100` with `focus-within:opacity-100` on the parent container, and add `focus-visible:opacity-100` and clear focus rings (e.g., `focus-visible:ring-2`) directly on the interactive elements to ensure they appear and are clearly outlined when navigating via keyboard. Also ensure they have descriptive `aria-label`s.
